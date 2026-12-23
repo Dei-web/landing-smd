@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
-import integralMantenimiento from "../../../assets/integral-de-mantenimiento-seguridad.png";
-import integralesSeguridad from "../../../assets/integrales-de-seguridad.png";
-import inteligenciaUrbana from "../../../assets/inteligencia-urbana.png";
-import transplus from "../../../assets/transplus.png";
+import integralMantenimiento from "../../../assets/integral-de-mantenimiento-seguridad.webp";
+import integralesSeguridad from "../../../assets/integrales-de-seguridad.webp";
+import inteligenciaUrbana from "../../../assets/inteligencia-urbana.webp";
+import transplus from "../../../assets/transplus.webp";
 
 export default function MainClients() {
   const clients = [
@@ -163,6 +163,8 @@ export default function MainClients() {
                         src={client.logo}
                         alt={client.name}
                         className="clients-client-logo"
+                        loading="lazy"
+                        decoding="async"
                       />
                     </div>
                     <p className="clients-client-name">{client.name}</p>

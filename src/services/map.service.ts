@@ -1,4 +1,4 @@
-import logoPage from "../assets/logo.png";
+const logoPage = "/logo.png";
 import type { MapLocation } from "../types/map.types";
 
 export default async function fetchLocations(): Promise<MapLocation[]> {

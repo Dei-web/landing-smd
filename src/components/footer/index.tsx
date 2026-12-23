@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import logo from "../../assets/logo.png";
+const logo = "/logo.png";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 
 export default function Footer() {
