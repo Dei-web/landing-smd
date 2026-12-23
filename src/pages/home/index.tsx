@@ -14,106 +14,32 @@ import AlliesSection from "./components/AlliesSection";
 import TallerSection from "./components/ServiceWorkshop";
 
 const Home = () => {
-  useEffect(() => {
-    // Configurar Intersection Observer para animaciones de scroll
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: "0px 0px -100px 0px",
-    };
-
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("animate-fade-up-visible");
         }
       });
-    };
+    },
+    {
+      threshold: 0,
+      rootMargin: "0px",
+    }
+  );
 
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
+  const sections = document.querySelectorAll(".animate-on-scroll");
 
-    // Observar todas las secciones con la clase animate-on-scroll
-    const sections = document.querySelectorAll(".animate-on-scroll");
-    sections.forEach((section) => observer.observe(section));
+  sections.forEach((section) => observer.observe(section));
 
-    return () => {
-      sections.forEach((section) => observer.unobserve(section));
-    };
-  }, []);
+  return () => {
+    observer.disconnect();
+  };
+}, []);
 
   return (
     <div className="min-h-screen bg-white font-sans">
-      <style>{`
-        /* Animación fade-up */
-        @keyframes fadeUp {
-          from {
-            opacity: 0;
-            transform: translateY(40px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        /* Estado inicial - oculto y desplazado */
-        .animate-on-scroll {
-          opacity: 0;
-          transform: translateY(40px);
-          transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-
-        /* Estado visible - animado */
-        .animate-fade-up-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        /* Delays escalonados para efecto cascada */
-        .animate-on-scroll:nth-child(1) {
-          transition-delay: 0s;
-        }
-
-        .animate-on-scroll:nth-child(2) {
-          transition-delay: 0.1s;
-        }
-
-        .animate-on-scroll:nth-child(3) {
-          transition-delay: 0.2s;
-        }
-
-        .animate-on-scroll:nth-child(4) {
-          transition-delay: 0.3s;
-        }
-
-        .animate-on-scroll:nth-child(5) {
-          transition-delay: 0.4s;
-        }
-
-        .animate-on-scroll:nth-child(6) {
-          transition-delay: 0.5s;
-        }
-
-        .animate-on-scroll:nth-child(7) {
-          transition-delay: 0.6s;
-        }
-
-        .animate-on-scroll:nth-child(8) {
-          transition-delay: 0.7s;
-        }
-
-        /* Suavizar en dispositivos de baja potencia */
-        @media (prefers-reduced-motion: reduce) {
-          .animate-on-scroll {
-            opacity: 1;
-            transform: none;
-            transition: none;
-          }
-        }
-      `}</style>
-
       <Navbar />
 
       {/* Hero sin animación - se muestra inmediatamente */}

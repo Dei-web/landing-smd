@@ -163,7 +163,7 @@ export default function TallerSection() {
     const handleClickOutside = (event: MouseEvent) => {
       if (
         activeTooltip !== null &&
-        !(event.target as Element).closest(".floating-icon-wrapper")
+        !(event.target as Element).closest("[data-floating-icon]")
       ) {
         setActiveTooltip(null);
       }
@@ -287,216 +287,11 @@ export default function TallerSection() {
     <section className="py-20 md:py-28 bg-white relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent" />
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap');
-
-        .feature-card {
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-          position: relative;
-          overflow: hidden;
-        }
-
-        .feature-card::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
-          opacity: 0;
-          transition: opacity 0.3s ease;
-        }
-
-        .feature-card:hover::before {
-          opacity: 1;
-        }
-
-        .feature-card:hover {
-          transform: translateY(-8px);
-          box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
-        }
-
-        .feature-icon {
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .feature-card:hover .feature-icon {
-          transform: scale(1.1) rotate(5deg);
-        }
-
-        .cta-button {
-          position: relative;
-          overflow: hidden;
-          isolation: isolate;
-          transition: all 0.4s ease;
-        }
-
-        .cta-button::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: -100%;
-          width: 100%;
-          height: 100%;
-          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-          transition: left 0.6s ease;
-        }
-
-        .cta-button:hover::before {
-          left: 100%;
-        }
-
-        .cta-button::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-          z-index: -1;
-          transition: transform 0.4s ease;
-        }
-
-        .cta-button:hover::after {
-          transform: scale(1.05);
-        }
-
-        .cta-button:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.4);
-        }
-
-        .gear-bg {
-          position: absolute;
-          opacity: 0.03;
-          animation: rotate-slow 60s linear infinite;
-        }
-
-        @keyframes rotate-slow {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-
-        .floating-shape {
-          position: absolute;
-          border-radius: 50%;
-          filter: blur(60px);
-          opacity: 0.4;
-          animation: float 20s ease-in-out infinite;
-        }
-
-        @keyframes float {
-          0%, 100% { transform: translate(0, 0) scale(1); }
-          33% { transform: translate(30px, -30px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
-
-        .badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          padding: 8px 16px;
-          background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-          border-radius: 50px;
-          font-size: 14px;
-          font-weight: 600;
-          color: white;
-          box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-          animation: pulse-badge 3s ease-in-out infinite;
-        }
-
-        @keyframes pulse-badge {
-          0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
-          50% { transform: scale(1.05); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4); }
-        }
-
-        .cta-gear-left {
-          animation: rotate-slow-reverse 40s linear infinite;
-        }
-
-        .cta-gear-right {
-          animation: rotate-slow 35s linear infinite;
-        }
-
-        @keyframes rotate-slow-reverse {
-          from { transform: rotate(15deg); }
-          to { transform: rotate(-345deg); }
-        }
-
-        /* Mobile Floating Icons Styles */
-        .floating-icon-wrapper {
-          position: absolute;
-          z-index: 20;
-          animation: float-gentle 4s ease-in-out infinite;
-        }
-
-        .floating-icon-wrapper:nth-child(1) {
-          animation-delay: 0s;
-        }
-
-        .floating-icon-wrapper:nth-child(2) {
-          animation-delay: 1s;
-        }
-
-        .floating-icon-wrapper:nth-child(3) {
-          animation-delay: 2s;
-        }
-
-        .floating-icon-wrapper:nth-child(4) {
-          animation-delay: 3s;
-        }
-
-        @keyframes float-gentle {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-15px); }
-        }
-
-        .floating-icon {
-          width: 56px;
-          height: 56px;
-          background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-          border-radius: 16px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: white;
-          box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
-          cursor: pointer;
-          transition: all 0.3s ease;
-          position: relative;
-        }
-
-        .floating-icon::after {
-          content: '';
-          position: absolute;
-          inset: -4px;
-          background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-          border-radius: 18px;
-          opacity: 0.3;
-          z-index: -1;
-          animation: pulse-ring 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse-ring {
-          0%, 100% { transform: scale(1); opacity: 0.3; }
-          50% { transform: scale(1.1); opacity: 0; }
-        }
-
-        .floating-icon.active {
-          transform: scale(1.1);
-          box-shadow: 0 12px 32px rgba(59, 130, 246, 0.6);
-        }
-
-        .mobile-features-container {
-          position: relative;
-          min-height: 400px;
-          margin-bottom: 3rem;
-        }
-      `}</style>
 
       <div className="taller-section relative z-10">
         {/* Decorative Background Elements */}
         <div
-          className="gear-bg top-10 right-20 text-slate-300"
+          className="absolute opacity-[0.03] animate-rotate-slow top-10 right-20 text-slate-300"
           style={{ fontSize: "200px" }}
         >
           <Cog size={200} strokeWidth={1} />
@@ -521,11 +316,11 @@ export default function TallerSection() {
           </div>
 
           {/* Mobile: Floating Icons with Tooltips */}
-          <div className="block lg:hidden mobile-features-container mb-16">
+          <div className="block lg:hidden relative min-h-[400px] mb-16">
             {features.map((feature, idx) => (
               <div
                 key={feature.id}
-                className="floating-icon-wrapper"
+                data-floating-icon className="absolute z-20 animate-float-gentle"
                 style={{
                   ...feature.position,
                   animationDelay: `${-idx}s`,
@@ -623,9 +418,10 @@ export default function TallerSection() {
             {features.map((feature) => (
               <div
                 key={feature.id}
-                className="feature-card bg-white rounded-2xl p-6 shadow-lg"
+                className="group relative overflow-hidden bg-white rounded-2xl p-6 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)]"
               >
-                <div className="feature-icon w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white mb-4 shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-blue-700/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white mb-4 shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
                   {feature.icon}
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 mb-2">
@@ -645,7 +441,7 @@ export default function TallerSection() {
               <div className="absolute top-0 left-0 w-full h-full">
                 <Cog
                   size={isMobile ? 200 : 300}
-                  className="absolute -top-20 -left-20 text-white cta-gear-left"
+                  className="absolute -top-20 -left-20 text-white animate-rotate-slow-reverse"
                 />
                 <Wrench
                   size={isMobile ? 190 : 250}
@@ -665,7 +461,7 @@ export default function TallerSection() {
               </p>
               <Link
                 to="/taller"
-                className="cta-button inline-flex items-center gap-3 bg-blue-600 text-white px-8 py-4 rounded-full font-semibold text-lg group"
+                className="cta-button inline-flex items-center gap-3 bg-blue-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-8px_rgba(37,99,235,0.4)] group"
               >
                 Ver Servicios de Taller
                 <ArrowRight

@@ -27,211 +27,7 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 pt-16 pb-24">
-      <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-15px); }
-        }
-        
-        @keyframes slide-up {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        @keyframes fade-in {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
 
-        @keyframes wave-move {
-          0% { transform: translateX(0) translateZ(0) scaleY(1); }
-          50% { transform: translateX(-25%) translateZ(0) scaleY(1.05); }
-          100% { transform: translateX(0) translateZ(0) scaleY(1); }
-        }
-
-        @keyframes shine {
-          0% { left: -100%; }
-          100% { left: 100%; }
-        }
-
-        @keyframes gear-rotate {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        
-        .animate-float {
-          animation: float 4s ease-in-out infinite;
-        }
-        
-        .animate-slide-up {
-          animation: slide-up 0.8s ease-out forwards;
-        }
-        
-        .animate-fade-in {
-          animation: fade-in 1s ease-out forwards;
-        }
-
-        .animate-gear {
-          animation: gear-rotate 20s linear infinite;
-        }
-
-        .wave-container {
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          overflow: hidden;
-          line-height: 0;
-          transform: rotate(180deg);
-        }
-
-        .wave-container svg {
-          position: relative;
-          display: block;
-          width: calc(150% + 1.3px);
-          height: 100px;
-        }
-
-        .wave-animation {
-          animation: wave-move 20s ease-in-out infinite;
-        }
-
-        .image-container-fade {
-          position: relative;
-          border-radius: 1rem;
-          overflow: hidden;
-        }
-
-        .image-container-fade::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: 
-            radial-gradient(
-              ellipse 85% 85% at 50% 50%,
-              transparent 0%,
-              transparent 55%,
-              rgba(15, 23, 42, 0.3) 70%,
-              rgba(15, 23, 42, 0.6) 85%,
-              rgba(15, 23, 42, 0.95) 100%
-            );
-          pointer-events: none;
-          z-index: 10;
-          border-radius: inherit;
-        }
-
-        .grid-pattern {
-          background-image: 
-            repeating-linear-gradient(
-              0deg,
-              transparent,
-              transparent 99px,
-              rgba(96, 165, 250, 0.05) 99px,
-              rgba(96, 165, 250, 0.05) 100px
-            );
-          background-size: 100px 100px;
-        }
-
-        .gradient-border {
-          position: relative;
-        }
-
-        .gradient-border::before {
-          content: '';
-          position: absolute;
-          inset: -2px;
-          border-radius: 1rem;
-          padding: 2px;
-          background: linear-gradient(135deg, rgba(96, 165, 250, 0.3), rgba(59, 130, 246, 0.1), rgba(96, 165, 250, 0.3));
-          -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-          -webkit-mask-composite: xor;
-          mask-composite: exclude;
-          pointer-events: none;
-        }
-
-        .text-shimmer {
-          background: linear-gradient(90deg, #fff 0%, #dbeafe 50%, #fff 100%);
-          background-size: 200% auto;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-
-        .btn-shine {
-          position: relative;
-          overflow: hidden;
-        }
-
-        .btn-shine::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: -100%;
-          width: 50%;
-          height: 100%;
-          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-          animation: shine 3s infinite;
-        }
-
-        .btn-curtain {
-          position: relative;
-          overflow: hidden;
-        }
-
-        .btn-curtain::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(135deg, #1e40af, #3b82f6);
-          clip-path: circle(0% at 50% 50%);
-          transition: clip-path 0.6s ease-out;
-          z-index: -1;
-        }
-
-        .btn-curtain:hover::after {
-          clip-path: circle(150% at 50% 50%);
-        }
-
-        .btn-curtain:hover {
-          color: white;
-        }
-
-        .image-3d {
-          transition: transform 0.3s ease-out;
-          transform-style: preserve-3d;
-        }
-
-        .badge-3d {
-          transition: transform 0.6s ease-out;
-          transform-style: preserve-3d;
-        }
-
-        .stat-curtain {
-          position: relative;
-          overflow: hidden;
-        }
-
-        .stat-curtain::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(96, 165, 250, 0.15));
-          clip-path: circle(0% at 50% 50%);
-          transition: clip-path 0.5s ease-out;
-          z-index: -1;
-          border-radius: 0.5rem;
-        }
-
-        .stat-curtain:hover::after {
-          clip-path: circle(150% at 50% 50%);
-        }
-      `}</style>
 
       <div className="absolute inset-0 grid-pattern"></div>
 
@@ -253,12 +49,12 @@ export default function Hero() {
 
       {/* Decorative gears */}
       <div className="absolute top-20 right-10 opacity-5">
-        <Wrench size={120} className="text-blue-300 animate-gear" />
+        <Wrench size={120} className="text-blue-300 animate-gear-rotate" />
       </div>
       <div className="absolute bottom-32 left-10 opacity-5">
         <Wrench
           size={80}
-          className="text-blue-400 animate-gear"
+          className="text-blue-400 animate-gear-rotate"
           style={{ animationDirection: "reverse", animationDuration: "15s" }}
         />
       </div>
@@ -309,7 +105,7 @@ export default function Hero() {
             onMouseLeave={handleMouseLeave}
           >
             <div
-              className="relative rounded-2xl overflow-hidden shadow-2xl image-container-fade image-3d"
+              className="relative rounded-2xl overflow-hidden shadow-2xl image-container-fade transition-transform duration-300 [transform-style:preserve-3d]"
               style={{
                 transform: `perspective(1000px) rotateY(${
                   mousePosition.x
@@ -327,7 +123,7 @@ export default function Hero() {
               </div>
 
               <div
-                className="absolute bottom-6 left-6 right-6 bg-white/98 backdrop-blur-md p-5 rounded-xl shadow-2xl flex items-center justify-between z-20 badge-3d"
+                className="absolute bottom-6 left-6 right-6 bg-white/98 backdrop-blur-md p-5 rounded-xl shadow-2xl flex items-center justify-between z-20 transition-transform duration-[600ms] [transform-style:preserve-3d]"
                 style={{
                   transform: `perspective(1000px) rotateY(${badgePosition.x}deg) rotateX(${badgePosition.y}deg)`,
                 }}
@@ -370,7 +166,7 @@ export default function Hero() {
         >
           <path
             d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-            className="fill-white wave-animation"
+            className="fill-white animate-wave-move"
           />
         </svg>
       </div>

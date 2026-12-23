@@ -163,115 +163,7 @@ export default function AboutSection() {
 
   return (
     <section id="nosotros" className="relative py-20 md:py-28 bg-white">
-      <style>{`
-      .gradient-text {
-          background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
 
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-10px);
-          }
-        }
-
-        @keyframes slideInDown {
-          from {
-            opacity: 0;
-            transform: translateY(-20px) scale(0.95);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-        }
-
-        @keyframes slideOutUp {
-          from {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-          to {
-            opacity: 0;
-            transform: translateY(-20px) scale(0.95);
-          }
-        }
-
-        @keyframes scaleIn {
-          from {
-            opacity: 0;
-            transform: scale(0.8) rotate(-5deg);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1) rotate(0deg);
-          }
-        }
-
-        @keyframes pulse {
-          0%, 100% {
-            transform: scale(1);
-          }
-          50% {
-            transform: scale(1.05);
-          }
-        }
-
-        .animate-slideInDown {
-          animation: slideInDown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        .animate-slideOutUp {
-          animation: slideOutUp 0.3s ease-out forwards;
-        }
-
-        .animate-scaleIn {
-          animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        .animate-pulse-once {
-          animation: pulse 0.3s ease-out;
-        }
-
-        /* Transición suave para el contenedor */
-        .feature-card-container {
-          transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                      opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* Efecto de brillo en el icono seleccionado */
-        @keyframes glow {
-          0%, 100% {
-            box-shadow: 0 0 10px rgba(110, 183, 255, 0.5);
-          }
-          50% {
-            box-shadow: 0 0 15px rgba(110, 183, 255, 0.8), 0 0 40px rgba(110, 183, 255, 0.4);
-          }
-        }
-
-        .icon-glow {
-          animation: glow 2s ease-in-out infinite;
-        }
-
-        /* Detener animación en hover y rotar */
-        .floating-icon:hover {
-          animation-play-state: paused !important;
-        }
-
-        @keyframes rotate360 {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-      `}</style>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="mb-4 md:mb-6 flex justify-center items-center w-full">
@@ -338,17 +230,17 @@ export default function AboutSection() {
             <div className="lg:hidden">
               {/* Selected Feature Display */}
               <div
-                className={`feature-card-container overflow-hidden transition-all duration-500 mb-6 ${
+                className={`overflow-hidden transition-all duration-500 mb-6 ${
                   selectedFeature ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                 }`}
               >
                 {selectedFeature && (
                   <div
                     key={selectedFeature}
-                    className="bg-gradient-to-br from-blue-50 to-blue-100/80 rounded-3xl p-6 m-7 border border-blue-200 shadow-lg animate-slideInDown"
+                    className="bg-gradient-to-br from-blue-50 to-blue-100/80 rounded-3xl p-6 m-7 border border-blue-200 shadow-lg animate-slide-in-down"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-400/50 rounded-xl flex items-center justify-center flex-shrink-0 shadow-xl animate-scaleIn icon-glow">
+                      <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-400/50 rounded-xl flex items-center justify-center flex-shrink-0 shadow-xl animate-scale-in-rotate animate-glow">
                         <div className="text-white">
                           {
                             features.find((f) => f.id === selectedFeature)
@@ -357,7 +249,7 @@ export default function AboutSection() {
                         </div>
                       </div>
                       <div
-                        className="flex-1 animate-slideInDown"
+                        className="flex-1 animate-slide-in-down"
                         style={{ animationDelay: "0.1s" }}
                       >
                         <h3 className="text-xl font-bold text-gray-900 mb-2">
@@ -418,7 +310,7 @@ export default function AboutSection() {
 
                     {/* Active indicator dot */}
                     {selectedFeature === feature.id && (
-                      <div className="absolute top-1 right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white shadow-lg animate-scaleIn"></div>
+                      <div className="absolute top-1 right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white shadow-lg animate-scale-in-rotate"></div>
                     )}
                   </button>
                 ))}
@@ -445,11 +337,9 @@ export default function AboutSection() {
                   >
                     {/* Floating Icon */}
                     <div
-                      className="floating-icon w-24 h-24 bg-transparent border-2 border-blue-500 rounded-3xl flex items-center justify-center shadow-lg transition-all duration-500 group-hover:bg-gradient-to-br group-hover:from-blue-600 group-hover:to-blue-800 group-hover:border-transparent group-hover:scale-110 group-hover:shadow-2xl cursor-pointer"
+                      className="w-24 h-24 bg-transparent border-2 border-blue-500 rounded-3xl flex items-center justify-center shadow-lg transition-all duration-500 group-hover:bg-gradient-to-br group-hover:from-blue-600 group-hover:to-blue-800 group-hover:border-transparent group-hover:scale-110 group-hover:shadow-2xl cursor-pointer animate-float hover:[animation-play-state:paused]"
                       style={{
-                        animation: `float 3s ease-in-out ${
-                          index * 0.5
-                        }s infinite`,
+                        animationDelay: `${index * 0.5}s`,
                       }}
                     >
                       <div

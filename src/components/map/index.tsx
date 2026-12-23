@@ -237,41 +237,8 @@ export default function MapUbication({ changeBackground = false }) {
 
   return (
     <section className={`relative overflow-hidden ${changeBackground ? 'bg-white' : 'bg-slate-200'} py-20 md:py-28`}>
-      <style>{`
-        .map-section-gradient-top {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 140px;
-          background: linear-gradient(
-            to bottom,
-            rgba(148, 163, 184, 0.2) 0%,
-            rgba(148, 163, 184, 0.08) 40%,
-            transparent 100%
-          );
-          pointer-events: none;
-          z-index: 1;
-        }
-
-        .map-section-gradient-bottom {
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          height: 120px;
-          background: linear-gradient(
-            to bottom,
-            transparent 0%,
-            rgba(15, 23, 42, 0.04) 50%,
-            rgba(15, 23, 42, 0.08) 100%
-          );
-          pointer-events: none;
-          z-index: 1;
-        }
-      `}</style>
-      <div className="map-section-gradient-top" />
-      <div className="map-section-gradient-bottom" />
+      <div className="absolute top-0 inset-x-0 h-[140px] bg-gradient-to-b from-slate-400/20 via-slate-400/[0.08] to-transparent pointer-events-none z-[1]" />
+      <div className="absolute bottom-0 inset-x-0 h-[120px] bg-gradient-to-b from-transparent via-slate-900/[0.04] to-slate-900/[0.08] pointer-events-none z-[1]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-12">

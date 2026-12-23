@@ -353,184 +353,7 @@ export default function AlliesSection() {
         background: 'linear-gradient(to bottom, transparent 0%, rgba(148, 163, 184, 0.12) 40%, rgba(148, 163, 184, 0.2) 100%)'
       }} />
 
-      <style>{`
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-15px);
-          }
-        }
 
-        @media (min-width: 768px) {
-          @keyframes float {
-            0%, 100% {
-              transform: translateY(0px);
-            }
-            50% {
-              transform: translateY(-20px);
-            }
-          }
-        }
-
-        @keyframes pulse-ring {
-          0% {
-            transform: scale(1);
-            opacity: 0.3;
-          }
-          100% {
-            transform: scale(1.5);
-            opacity: 0;
-          }
-        }
-
-        @keyframes gradient-shift {
-          0% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-          100% {
-            background-position: 0% 50%;
-          }
-        }
-
-        @keyframes pattern-move {
-          0% {
-            transform: translate(0, 0) rotate(15deg);
-          }
-          100% {
-            transform: translate(30px, 30px) rotate(15deg);
-          }
-        }
-
-        .float-animation {
-          animation: float 3s ease-in-out infinite;
-        }
-
-        .float-animation:nth-child(2) {
-          animation-delay: -1s;
-        }
-
-        .float-animation:nth-child(3) {
-          animation-delay: -2s;
-        }
-
-        .pulse-ring {
-          animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-
-        .animated-gradient {
-          background: linear-gradient(-45deg, #2563eb, #3b82f6, #1d4ed8, #60a5fa);
-          background-size: 400% 400%;
-          animation: gradient-shift 15s ease infinite;
-        }
-
-        .animated-pattern {
-          animation: pattern-move 20s linear infinite;
-        }
-
-        .tilted-squares-pattern {
-          background-image: 
-            repeating-linear-gradient(
-              45deg,
-              transparent,
-              transparent 20px,
-              rgba(255, 255, 255, 0.1) 20px,
-              rgba(255, 255, 255, 0.1) 22px
-            ),
-            repeating-linear-gradient(
-              -45deg,
-              transparent,
-              transparent 20px,
-              rgba(255, 255, 255, 0.1) 20px,
-              rgba(255, 255, 255, 0.1) 22px
-            );
-        }
-
-        /* Animated Squares */
-@keyframes float-square {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px) rotate(0deg);
-  }
-  33% {
-    transform: translateY(-20px) translateX(10px) rotate(5deg);
-  }
-  66% {
-    transform: translateY(10px) translateX(-10px) rotate(-5deg);
-  }
-}
-
-@keyframes float-square-delayed {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px) rotate(0deg);
-  }
-  33% {
-    transform: translateY(15px) translateX(-15px) rotate(-8deg);
-  }
-  66% {
-    transform: translateY(-15px) translateX(15px) rotate(8deg);
-  }
-}
-
-@keyframes float-square-slow {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg) scale(1);
-  }
-  50% {
-    transform: translateY(-25px) rotate(10deg) scale(1.1);
-  }
-}
-
-@keyframes rotate-square {
-  0% {
-    transform: rotate(0deg) translateY(0px);
-  }
-  50% {
-    transform: rotate(180deg) translateY(-15px);
-  }
-  100% {
-    transform: rotate(360deg) translateY(0px);
-  }
-}
-
-@keyframes rotate-square-slow {
-  0% {
-    transform: rotate(0deg) scale(1);
-  }
-  50% {
-    transform: rotate(180deg) scale(1.15);
-  }
-  100% {
-    transform: rotate(360deg) scale(1);
-  }
-}
-
-.animate-float-square {
-  animation: float-square 8s ease-in-out infinite;
-}
-
-.animate-float-square-delayed {
-  animation: float-square-delayed 10s ease-in-out infinite;
-  animation-delay: -2s;
-}
-
-.animate-float-square-slow {
-  animation: float-square-slow 12s ease-in-out infinite;
-  animation-delay: -4s;
-}
-
-.animate-rotate-square {
-  animation: rotate-square 6s linear infinite;
-}
-
-.animate-rotate-square-slow {
-  animation: rotate-square-slow 15s ease-in-out infinite;
-  animation-delay: -3s;
-}
-      `}</style>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         {/* Header */}
@@ -561,7 +384,7 @@ export default function AlliesSection() {
           {allies.map((ally, index) => (
             <div
               key={ally.id}
-              className="absolute float-animation ally-container"
+              className="absolute animate-float-ally ally-container"
               style={{
                 ...(isMobile ? ally.mobilePosition : ally.position),
                 animationDelay: `${-index}s`,
@@ -577,9 +400,9 @@ export default function AlliesSection() {
             >
               {/* Pulse rings */}
               <div className="absolute inset-0 -m-3 md:-m-4">
-                <div className="absolute inset-0 rounded-full bg-blue-500 opacity-20 pulse-ring" />
+                <div className="absolute inset-0 rounded-full bg-blue-500 opacity-20 animate-pulse-ring-lg" />
                 <div
-                  className="absolute inset-0 rounded-full bg-blue-600 opacity-20 pulse-ring"
+                  className="absolute inset-0 rounded-full bg-blue-600 opacity-20 animate-pulse-ring-lg"
                   style={{ animationDelay: "1s" }}
                 />
               </div>
@@ -738,9 +561,9 @@ export default function AlliesSection() {
         {/* CTA Section with Animated Background */}
         <div className="relative rounded-2xl md:rounded-3xl shadow-2xl overflow-hidden">
           {/* Animated gradient background */}
-          <div className="absolute inset-0 animated-gradient" />
+          <div className="absolute inset-0 bg-[linear-gradient(-45deg,#2563eb,#3b82f6,#1d4ed8,#60a5fa)] bg-[length:400%_400%] animate-gradient-shift" />
           {/* Animated tilted squares pattern */}
-          <div className="absolute inset-0 tilted-squares-pattern animated-pattern opacity-30" />
+          <div className="absolute inset-0 tilted-squares-pattern animate-pattern-move opacity-30" />
           {/* Floating circles */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div

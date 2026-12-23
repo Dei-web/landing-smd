@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, type ReactElement } from "react";
+import { useState, useEffect, useRef, type ReactElement, type CSSProperties } from "react";
 import {
   Wrench,
   Cpu,
@@ -236,6 +236,11 @@ const Services = () => {
                   <div
                     key={index}
                     className="service-card flex-shrink-0 w-[280px] sm:w-80"
+                    style={
+                      {
+                        "--card-bg": `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${service.image}')`,
+                      } as CSSProperties
+                    }
                     onMouseEnter={() => !isDragging && setIsPaused(true)}
                     onMouseLeave={() => !isDragging && setIsPaused(false)}
                   >
@@ -244,16 +249,6 @@ const Services = () => {
                       <h3>{service.title}</h3>
                       <p>{service.description}</p>
                     </div>
-
-                    <style>{`
-                    .service-card:nth-child(${index + 1})::before {
-                      background-image: linear-gradient(
-                          rgba(0, 0, 0, 0.5),
-                          rgba(0, 0, 0, 0.5)
-                        ),
-                        url('${service.image}');
-                    }
-                  `}</style>
                   </div>
                 ),
               )}

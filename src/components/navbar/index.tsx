@@ -97,237 +97,12 @@ export default function Navbar() {
 
   return (
     <>
-      <style>{`
-        @keyframes fade-in {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-
-        .animate-fade-in {
-          animation: fade-in 0.8s ease-out forwards;
-        }
-
-        .nav-link {
-          position: relative;
-          transition: color 0.3s ease;
-        }
-
-        .nav-link::after {
-          content: '';
-          position: absolute;
-          bottom: -2px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 0;
-          height: 3px;
-          background: #3b82f6;
-          border-radius: 2px;
-          transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after {
-          width: 100%;
-        }
-
-        .hamburger-icon {
-          transition: transform 0.3s ease;
-        }
-
-        .hamburger-icon.rotate {
-          transform: rotate(90deg);
-        }
-
-        .mobile-menu {
-          max-height: 0;
-          opacity: 0;
-          overflow: hidden;
-          transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-                      opacity 0.3s ease;
-        }
-
-        .mobile-menu.open {
-          max-height: 400px;
-          opacity: 1;
-        }
-
-        @keyframes slideInItem {
-          from {
-            opacity: 0;
-            transform: translateX(-20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-
-        .menu-item {
-          opacity: 0;
-          animation: slideInItem 0.3s ease forwards;
-        }
-
-        .mobile-menu.open .menu-item:nth-child(1) {
-          animation-delay: 0.05s;
-        }
-
-        .mobile-menu.open .menu-item:nth-child(2) {
-          animation-delay: 0.1s;
-        }
-
-        .mobile-menu.open .menu-item:nth-child(3) {
-          animation-delay: 0.15s;
-        }
-
-        .mobile-menu.open .menu-item:nth-child(4) {
-          animation-delay: 0.2s;
-        }
-
-        .mobile-menu.open .menu-item:nth-child(5) {
-          animation-delay: 0.25s;
-        }
-
-        .mobile-menu-overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: rgba(0, 0, 0, 0.5);
-          backdrop-filter: blur(4px);
-          opacity: 0;
-          pointer-events: none;
-          transition: opacity 0.3s ease;
-          z-index: 40;
-        }
-
-        .mobile-menu-overlay.active {
-          opacity: 1;
-          pointer-events: auto;
-        }
-
-        /* Animación de cortina para botón desktop */
-        .curtain-btn-desktop {
-          position: relative;
-          overflow: hidden;
-          isolation: isolate;
-        }
-
-        .curtain-btn-desktop::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: #3B82F6;
-          border-radius: inherit;
-          transform: scaleY(0);
-          transform-origin: bottom;
-          transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-          z-index: -1;
-        }
-
-        .curtain-btn-desktop:hover::before {
-          transform: scaleY(1);
-          transform-origin: top;
-        }
-
-        .curtain-btn-desktop::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
-          border-radius: inherit;
-          opacity: 0;
-          transition: opacity 0.3s ease;
-        }
-
-        .curtain-btn-desktop:hover::after {
-          opacity: 1;
-        }
-
-        /* Animación de cortina redondeada para móvil */
-        .curtain-btn-mobile {
-          position: relative;
-          overflow: hidden;
-          isolation: isolate;
-        }
-
-        .curtain-btn-mobile::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-          border-radius: inherit;
-          transform: scaleY(0);
-          transform-origin: bottom;
-          transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-          z-index: -1;
-        }
-
-        .curtain-btn-mobile:active::before {
-          transform: scaleY(1);
-          transform-origin: top;
-        }
-
-        .curtain-btn-mobile::after {
-          content: '';
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          width: 0;
-          height: 0;
-          background: rgba(255, 255, 255, 0.3);
-          border-radius: 50%;
-          transform: translate(-50%, -50%);
-          transition: width 0.6s ease, height 0.6s ease;
-        }
-
-        .curtain-btn-mobile:active::after {
-          width: 300px;
-          height: 300px;
-        }
-
-        nav {
-          transition: background-color 0.3s ease, 
-                      backdrop-filter 0.3s ease, 
-                      box-shadow 0.3s ease;
-        }
-
-        /* Scroll suave */
-        html {
-          scroll-behavior: smooth;
-        }
-
-        /* Mejoras para móviles */
-        @media (max-width: 768px) {
-          .mobile-nav-link {
-            font-size: 1.125rem;
-            padding: 1rem 1.5rem;
-            border-radius: 0.75rem;
-            display: block;
-            text-align: center;
-          }
-
-          .mobile-nav-link:active {
-            transform: scale(0.98);
-          }
-
-          .mobile-contact-btn {
-            font-size: 1.125rem;
-            padding: 1rem 2rem;
-            margin-top: 0.5rem;
-          }
-        }
-      `}</style>
-
       {/* Overlay para móviles */}
       <div
-        className={`mobile-menu-overlay md:hidden ${
-          isMenuOpen ? "active" : ""
+        className={`fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 z-40 md:hidden ${
+          isMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setIsMenuOpen(false)}
       />
@@ -442,16 +217,20 @@ export default function Navbar() {
               aria-label="Toggle menu"
             >
               {isMenuOpen ? (
-                <X size={28} className="hamburger-icon rotate" />
+                <X size={28} className="transition-transform duration-300 rotate-90" />
               ) : (
-                <Menu size={28} className="hamburger-icon" />
+                <Menu size={28} className="transition-transform duration-300" />
               )}
             </button>
           </div>
         </div>
 
         {/* Mobile Menu */}
-        <div className={`md:hidden mobile-menu ${isMenuOpen ? "open" : ""}`}>
+        <div
+          className={`md:hidden overflow-hidden transition-all duration-300 ${
+            isMenuOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
+          }`}
+        >
           <div className=" shadow-xl">
             <div className="px-4 py-6 space-y-1">
               {[
@@ -463,7 +242,8 @@ export default function Navbar() {
                   key={idx}
                   to={`/${item.href}`}
                   onClick={(e) => handleLinkClick(e, item.href)}
-                  className="menu-item mobile-nav-link text-gray-700 hover:text-blue-600 hover:bg-blue-50 active:bg-blue-100 font-medium transition-all duration-200"
+                  style={{ animationDelay: `${0.05 * (idx + 1)}s` }}
+                  className="animate-slide-in-item opacity-0 block text-center text-lg font-medium px-6 py-4 rounded-xl text-gray-700 hover:text-blue-600 hover:bg-blue-50 active:bg-blue-100 active:scale-[0.98] transition-all duration-200"
                 >
                   {item.label}
                 </Link>
@@ -471,14 +251,16 @@ export default function Navbar() {
               <Link
                 to="/taller"
                 onClick={() => setIsMenuOpen(false)}
-                className="menu-item mobile-nav-link text-gray-700 hover:text-blue-600 hover:bg-blue-50 active:bg-blue-100 font-medium transition-all duration-200"
+                style={{ animationDelay: "0.2s" }}
+                className="animate-slide-in-item opacity-0 block text-center text-lg font-medium px-6 py-4 rounded-xl text-gray-700 hover:text-blue-600 hover:bg-blue-50 active:bg-blue-100 active:scale-[0.98] transition-all duration-200"
               >
                 Servicio de taller
               </Link>
               <Link
                 to="/#contacto"
                 onClick={(e) => handleLinkClick(e, "#contacto")}
-                className="menu-item mobile-contact-btn curtain-btn-mobile block bg-blue-600 rounded-full text-center font-semibold transition-all duration-300 text-white relative"
+                style={{ animationDelay: "0.25s" }}
+                className="animate-slide-in-item opacity-0 curtain-btn-mobile block rounded-full text-center font-semibold transition-all duration-300 text-white relative text-lg px-8 py-4 mt-2 bg-blue-600"
               >
                 <span className="relative z-10">Contacto</span>
               </Link>

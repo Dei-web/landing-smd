@@ -242,38 +242,4 @@ export const CardLoading: React.FC = () => (
   </div>
 );
 
-// ==========================================
-// ESTILOS CSS (agregar a tu CSS global)
-// ==========================================
-
-export const LoadingStyles = () => (
-  <style>{`
-    @keyframes dash {
-      0% {
-        stroke-dashoffset: 0;
-      }
-      50% {
-        stroke-dashoffset: -100;
-      }
-      100% {
-        stroke-dashoffset: -200;
-      }
-    }
-
-    .animate-dash {
-      animation: dash 1.5s ease-in-out infinite;
-    }
-
-    /* Suavizar animaciones */
-    @media (prefers-reduced-motion: reduce) {
-      .animate-spin,
-      .animate-pulse,
-      .animate-bounce,
-      .animate-dash {
-        animation: none;
-      }
-    }
-  `}</style>
-);
-
 export default Loading;

@@ -274,58 +274,7 @@ export default function VehiclesCarouselOptimized({
 
   return (
     <section id="galeria" className="relative w-full py-24 md:py-32 bg-white">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap');
 
-        @keyframes pulse-bubble {
-          0%, 100% {
-            transform: scale(1);
-          }
-          50% {
-            transform: scale(1.05);
-          }
-        }
-
-        .vehicle-card {
-          transition: box-shadow 0.3s ease-out;
-          will-change: auto;
-        }
-
-        .vehicle-card:hover {
-          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-
-        .vehicle-card-image {
-          opacity: 0;
-          transition: opacity 0.3s ease-in-out;
-        }
-
-        .vehicle-card:hover .vehicle-card-image,
-        .vehicle-card.active .vehicle-card-image {
-          opacity: 1;
-        }
-
-        .vehicle-icon-bg {
-          transition: opacity 0.3s ease-in-out;
-        }
-
-        .vehicle-card:hover .vehicle-icon-bg,
-        .vehicle-card.active .vehicle-icon-bg {
-          opacity: 0;
-        }
-
-        .carousel-track {
-          will-change: transform;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          * {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-          }
-        }
-      `}</style>
 
       <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Header */}
@@ -387,7 +336,7 @@ export default function VehiclesCarouselOptimized({
 
               <div className="flex items-center h-full pb-10">
                 <div
-                  className="carousel-track flex gap-6 items-center"
+                  className="flex gap-6 items-center [will-change:transform]"
                   style={{
                     transform: `translate3d(-${scrollPosition}px, 0, 0)`,
                   }}
@@ -398,7 +347,7 @@ export default function VehiclesCarouselOptimized({
                     return (
                       <div
                         key={`${vehicle.type}-${index}`}
-                        className="vehicle-card rounded-2xl flex-shrink-0"
+                        className="group/card rounded-2xl flex-shrink-0 transition-shadow duration-300 hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]"
                         style={{
                           width: `${cardWidth}px`,
                           height: `${cardHeight}px`,
@@ -410,12 +359,10 @@ export default function VehiclesCarouselOptimized({
                       >
                         <div className="h-full rounded-2xl overflow-hidden hover:shadow-lg relative group cursor-pointer bg-white/80 backdrop-blur-sm hover:border border-slate-200/50">
                           {/* Vehicle Icon Background */}
-                          <div className="vehicle-icon-bg absolute inset-0 bg-white flex items-center justify-center">
+                          <div className="absolute inset-0 bg-white flex items-center justify-center transition-opacity duration-300 group-hover/card:opacity-0">
                             <div
-                              className="relative w-20 h-20 md:w-32 md:h-32 rounded-full border-2 border-blue-500 flex items-center justify-center overflow-hidden transition-shadow duration-300 mb-11 group-hover:shadow-2xl"
+                              className="relative w-20 h-20 md:w-32 md:h-32 rounded-full border-2 border-blue-500 flex items-center justify-center overflow-hidden transition-shadow duration-300 mb-11 group-hover:shadow-2xl animate-pulse-bubble"
                               style={{
-                                animation:
-                                  "pulse-bubble 3s ease-in-out infinite",
                                 boxShadow:
                                   "0 10px 40px rgba(59, 130, 246, 0.3)",
                               }}
@@ -436,7 +383,7 @@ export default function VehiclesCarouselOptimized({
 
                           {/* Background Image - Only visible on hover */}
                           <div
-                            className="vehicle-card-image absolute inset-0"
+                            className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
                             style={{
                               backgroundImage: `url(${
                                 vehicle.image ||

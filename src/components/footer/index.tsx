@@ -38,84 +38,9 @@ export default function Footer() {
 
   return (
     <footer className="bg-slate-900 text-white relative">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap');
+      <div className="absolute top-0 inset-x-0 h-[100px] bg-gradient-to-b from-slate-500/[0.08] via-slate-700/[0.04] to-transparent pointer-events-none" />
 
-        .footer-section {
-          font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-        }
-
-        .footer-gradient-top {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 100px;
-          background: linear-gradient(
-            to bottom,
-            rgba(100, 116, 139, 0.08) 0%,
-            rgba(51, 65, 85, 0.04) 50%,
-            transparent 100%
-          );
-          pointer-events: none;
-        }
-
-        .footer-link {
-          transition: all 0.2s ease;
-        }
-
-        .footer-link:hover {
-          color: #3b82f6;
-          transform: translateX(2px);
-        }
-
-        .social-icon {
-          position: relative;
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .social-icon:hover {
-          transform: translateY(-2px);
-          background: #3b82f6;
-        }
-
-        .tooltip {
-          position: absolute;
-          bottom: 100%;
-          left: 50%;
-          transform: translateX(-50%) translateY(-8px);
-          background: #1e293b;
-          color: white;
-          padding: 6px 12px;
-          border-radius: 6px;
-          font-size: 12px;
-          white-space: nowrap;
-          opacity: 0;
-          pointer-events: none;
-          transition: opacity 0.2s ease, transform 0.2s ease;
-          margin-bottom: 4px;
-          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-
-        .tooltip::after {
-          content: '';
-          position: absolute;
-          top: 100%;
-          left: 50%;
-          transform: translateX(-50%);
-          border: 5px solid transparent;
-          border-top-color: #1e293b;
-        }
-
-        .social-icon:hover .tooltip {
-          opacity: 1;
-          transform: translateX(-50%) translateY(-4px);
-        }
-      `}</style>
-
-      <div className="footer-gradient-top" />
-
-      <div className="footer-section">
+      <div className="font-['DM_Sans',system-ui,sans-serif]">
         {/* Main Footer Content */}
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-20">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
@@ -144,10 +69,10 @@ export default function Footer() {
               <div className="flex gap-3">
                 <a
                   href="#"
-                  className="social-icon w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-blue-600"
+                  className="group relative w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-600"
                   aria-label="TikTok"
                 >
-                  <span className="tooltip">Síguenos en TikTok</span>
+                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 -translate-y-2 mb-1 px-3 py-1.5 rounded-md text-xs whitespace-nowrap bg-slate-900 text-white opacity-0 pointer-events-none transition-all duration-200 shadow-lg group-hover:opacity-100 group-hover:-translate-y-1 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-[5px] after:border-transparent after:border-t-slate-900">Síguenos en TikTok</span>
                   <svg
                     width="24"
                     height="24"
@@ -160,10 +85,10 @@ export default function Footer() {
                 </a>
                 <a
                   href="#"
-                  className="social-icon w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-blue-600"
+                  className="group relative w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-600"
                   aria-label="Instagram"
                 >
-                  <span className="tooltip">Síguenos en Instagram</span>
+                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 -translate-y-2 mb-1 px-3 py-1.5 rounded-md text-xs whitespace-nowrap bg-slate-900 text-white opacity-0 pointer-events-none transition-all duration-200 shadow-lg group-hover:opacity-100 group-hover:-translate-y-1 after:content-[''] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-[5px] after:border-transparent after:border-t-slate-900">Síguenos en Instagram</span>
                   <svg
                     className="w-5 h-5"
                     fill="currentColor"
@@ -185,7 +110,7 @@ export default function Footer() {
                   <Link
                     to="/#servicios"
                     onClick={(e) => handleSmoothScroll(e, "#servicios")}
-                    className="footer-link block text-slate-400 text-sm"
+                    className="block text-slate-400 text-sm transition-all duration-200 hover:text-blue-500 hover:translate-x-0.5"
                   >
                     Logística de Eventos
                   </Link>
@@ -194,7 +119,7 @@ export default function Footer() {
                   <Link
                     to="/#servicios"
                     onClick={(e) => handleSmoothScroll(e, "#servicios")}
-                    className="footer-link block text-slate-400 text-sm"
+                    className="block text-slate-400 text-sm transition-all duration-200 hover:text-blue-500 hover:translate-x-0.5"
                   >
                     Transporte Empresarial
                   </Link>
@@ -203,7 +128,7 @@ export default function Footer() {
                   <Link
                     to="/#servicios"
                     onClick={(e) => handleSmoothScroll(e, "#servicios")}
-                    className="footer-link block text-slate-400 text-sm"
+                    className="block text-slate-400 text-sm transition-all duration-200 hover:text-blue-500 hover:translate-x-0.5"
                   >
                     Transporte Escolar
                   </Link>
@@ -212,7 +137,7 @@ export default function Footer() {
                   <Link
                     to="/#servicios"
                     onClick={(e) => handleSmoothScroll(e, "#servicios")}
-                    className="footer-link block text-slate-400 text-sm"
+                    className="block text-slate-400 text-sm transition-all duration-200 hover:text-blue-500 hover:translate-x-0.5"
                   >
                     Transporte Ejecutivo
                   </Link>
@@ -221,7 +146,7 @@ export default function Footer() {
                   <Link
                     to="/#servicios"
                     onClick={(e) => handleSmoothScroll(e, "#servicios")}
-                    className="footer-link block text-slate-400 text-sm"
+                    className="block text-slate-400 text-sm transition-all duration-200 hover:text-blue-500 hover:translate-x-0.5"
                   >
                     Transporte Turismo
                   </Link>
@@ -239,7 +164,7 @@ export default function Footer() {
                   <Link
                     to="/#nosotros"
                     onClick={(e) => handleSmoothScroll(e, "#nosotros")}
-                    className="footer-link block text-slate-400 text-sm"
+                    className="block text-slate-400 text-sm transition-all duration-200 hover:text-blue-500 hover:translate-x-0.5"
                   >
                     Nosotros
                   </Link>
@@ -248,7 +173,7 @@ export default function Footer() {
                   <Link
                     to="/#galeria"
                     onClick={(e) => handleSmoothScroll(e, "#galeria")}
-                    className="footer-link block text-slate-400 text-sm"
+                    className="block text-slate-400 text-sm transition-all duration-200 hover:text-blue-500 hover:translate-x-0.5"
                   >
                     Nuestra Flota
                   </Link>
@@ -257,7 +182,7 @@ export default function Footer() {
                   <Link
                     to="/#servicios"
                     onClick={(e) => handleSmoothScroll(e, "#servicios")}
-                    className="footer-link block text-slate-400 text-sm"
+                    className="block text-slate-400 text-sm transition-all duration-200 hover:text-blue-500 hover:translate-x-0.5"
                   >
                     Servicios
                   </Link>
@@ -265,7 +190,7 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/taller"
-                    className="footer-link block text-slate-400 text-sm"
+                    className="block text-slate-400 text-sm transition-all duration-200 hover:text-blue-500 hover:translate-x-0.5"
                   >
                     Servicio de taller
                   </Link>
@@ -274,7 +199,7 @@ export default function Footer() {
                   <Link
                     to="/#contacto"
                     onClick={(e) => handleSmoothScroll(e, "#contacto")}
-                    className="footer-link block text-slate-400 text-sm"
+                    className="block text-slate-400 text-sm transition-all duration-200 hover:text-blue-500 hover:translate-x-0.5"
                   >
                     Contacto
                   </Link>

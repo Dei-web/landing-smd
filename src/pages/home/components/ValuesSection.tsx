@@ -36,121 +36,6 @@ export default function ValuesSection() {
 
   return (
     <section className="py-20 bg-white relative overflow-hidden">
-      <style>{`
-        @keyframes slide-up {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-slide-up {
-          animation: slide-up 0.8s ease-out forwards;
-        }
-
-        .value-card {
-          position: relative;
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-          border: 1px solid #e5e7eb;
-        }
-
-        .value-card::before {
-          content: '';
-          position: absolute;
-          inset: -2px;
-          border-radius: 1rem;
-          padding: 2px;
-          background: #3b82f6;
-          -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-          -webkit-mask-composite: xor;
-          mask-composite: exclude;
-          opacity: 0;
-          transition: opacity 0.4s ease;
-        }
-
-        .value-card.expanded::before {
-          opacity: 1;
-        }
-
-        @media (min-width: 640px) {
-          .value-card:hover::before {
-            opacity: 1;
-          }
-          
-          .value-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px -12px rgba(59, 130, 246, 0.25);
-            border-color: transparent;
-          }
-        }
-
-        .value-card.expanded {
-          transform: translateY(-4px);
-          box-shadow: 0 20px 40px -12px rgba(59, 130, 246, 0.25);
-          border-color: transparent;
-        }
-
-        .icon-circle {
-          transition: all 0.4s ease;
-        }
-
-        .value-card.expanded .icon-circle {
-          background: #3b82f6;
-          transform: scale(1.1);
-        }
-
-        .value-card.expanded .icon-circle svg {
-          color: white;
-        }
-
-        @media (min-width: 640px) {
-          .value-card:hover .icon-circle {
-            background: #3b82f6;
-            transform: scale(1.1);
-          }
-
-          .value-card:hover .icon-circle svg {
-            color: white;
-          }
-        }
-
-        .gradient-text {
-          background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-
-        .card-content {
-          overflow: hidden;
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        @media (max-width: 639px) {
-          .card-content {
-            max-height: 0;
-            opacity: 0;
-          }
-
-          .card-content.expanded {
-            max-height: 300px;
-            opacity: 1;
-            padding-top: 0.75rem;
-          }
-        }
-
-        @media (min-width: 640px) {
-          .card-content {
-            max-height: none !important;
-            opacity: 1 !important;
-          }
-        }
-      `}</style>
-
       {/* Subtle Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
         <div className="absolute top-20 -left-20 w-96 h-96 bg-blue-100 rounded-full blur-3xl"></div>
@@ -182,21 +67,39 @@ export default function ValuesSection() {
             return (
               <div
                 key={idx}
-                className={`value-card bg-white rounded-2xl p-4 md:p-8 shadow-md animate-slide-up ${
-                  isExpanded ? "expanded" : ""
+                className={`value-card group relative bg-white rounded-2xl p-4 md:p-8 shadow-md border border-gray-200 transition-all duration-300 sm:hover:-translate-y-2 sm:hover:shadow-[0_20px_40px_-12px_rgba(59,130,246,0.25)] sm:hover:border-transparent animate-slide-up ${
+                  isExpanded
+                    ? "expanded -translate-y-1 shadow-[0_20px_40px_-12px_rgba(59,130,246,0.25)] border-transparent"
+                    : ""
                 }`}
                 style={{ animationDelay: `${idx * 0.1}s` }}
                 onClick={() => handleCardClick(idx)}
               >
                 {/* Icon */}
                 <div className="mb-0 sm:mb-6 flex justify-center sm:justify-start">
-                  <div className="icon-circle inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-blue-50 rounded-xl">
-                    <Icon className="text-blue-600" size={28} strokeWidth={2} />
+                  <div
+                    className={`inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-blue-50 rounded-xl transition-all duration-300 sm:group-hover:bg-blue-600 sm:group-hover:scale-110 ${
+                      isExpanded ? "bg-blue-600 scale-110" : ""
+                    }`}
+                  >
+                    <Icon
+                      className={`transition-colors duration-300 ${
+                        isExpanded
+                          ? "text-white"
+                          : "text-blue-600 sm:group-hover:text-white"
+                      }`}
+                      size={28}
+                      strokeWidth={2}
+                    />
                   </div>
                 </div>
 
                 {/* Content - Hidden on mobile until tapped, always visible on desktop */}
-                <div className={`card-content ${isExpanded ? "expanded" : ""}`}>
+                <div
+                  className={`overflow-hidden transition-all duration-300 max-h-0 opacity-0 sm:max-h-none sm:opacity-100 ${
+                    isExpanded ? "max-h-[300px] opacity-100 pt-3" : ""
+                  }`}
+                >
                   <h3 className="font-bold text-gray-900 text-base md:text-xl mb-2 md:mb-3 text-center sm:text-left">
                     {value.title}
                   </h3>

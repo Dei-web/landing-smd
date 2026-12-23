@@ -6,7 +6,7 @@ import { VehicleProvider } from "../context/vehicle/VehicleProvider";
 import type { Props } from "../types/reactTypes.types";
 import fetchLocations from "../services/map.service";
 import type { MapLocation } from "../types/map.types";
-import { LoadingStyles, PageLoading } from "../components/loading";
+import { PageLoading } from "../components/loading";
 import { ToastProvider } from "../context/toast/ToastContext";
 
 export default function Providers({ children }: Props) {
@@ -25,12 +25,7 @@ export default function Providers({ children }: Props) {
   }, []);
 
   if (loading) {
-    return (
-      <>
-        <LoadingStyles />
-        <PageLoading message="Cargando ubicaciones..." />
-      </>
-    );
+    return <PageLoading message="Cargando ubicaciones..." />;
   }
 
   return (

@@ -64,7 +64,7 @@ function ToastItem({ toast }: { toast: Toast }) {
 
   return (
     <div
-      className={`toast-item flex items-start gap-3 ${config.bgColor} p-4 rounded-lg shadow-lg backdrop-blur-sm min-w-[320px] max-w-md`}
+      className={`flex items-start gap-3 ${config.bgColor} p-4 rounded-lg shadow-lg backdrop-blur-sm min-w-[320px] max-w-md animate-toast-in`}
     >
       <Icon
         className={`${config.iconColor} flex-shrink-0 mt-0.5`}
@@ -79,9 +79,9 @@ function ToastItem({ toast }: { toast: Toast }) {
         {toast.duration && toast.duration > 0 && (
           <div className="mt-2 h-1 bg-black/10 rounded-full overflow-hidden">
             <div
-              className={`h-full ${config.progressColor} progress-bar`}
+              className={`h-full ${config.progressColor} origin-left animate-shrink`}
               style={{
-                animation: `shrink ${toast.duration}ms linear forwards`,
+                animationDuration: `${toast.duration}ms`,
               }}
             />
           </div>
@@ -104,51 +104,6 @@ export default function ToastContainer() {
 
   return (
     <>
-      <style>{`
-        @keyframes slide-in {
-          from {
-            transform: translateX(400px);
-            opacity: 0;
-          }
-          to {
-            transform: translateX(0);
-            opacity: 1;
-          }
-        }
-
-        @keyframes slide-out {
-          from {
-            transform: translateX(0);
-            opacity: 1;
-          }
-          to {
-            transform: translateX(400px);
-            opacity: 0;
-          }
-        }
-
-        @keyframes shrink {
-          from {
-            width: 100%;
-          }
-          to {
-            width: 0%;
-          }
-        }
-
-        .toast-item {
-          animation: slide-in 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-
-        .toast-item.removing {
-          animation: slide-out 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-
-        .progress-bar {
-          transform-origin: left;
-        }
-      `}</style>
-
       <div className="fixed top-4 right-4 z-50 flex flex-col gap-3 pointer-events-none">
         {toasts.map((toast) => (
           <div key={toast.id} className="pointer-events-auto">
